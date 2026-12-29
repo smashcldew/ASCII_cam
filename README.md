@@ -1,4 +1,7 @@
 # ASCII_cam
+
+繁體中文 | [English](README.en.md)
+
 turn your camera stream to ASCII image
 
 目前版本：**v1.0.0**
