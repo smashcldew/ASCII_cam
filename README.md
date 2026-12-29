@@ -1,6 +1,8 @@
 # ASCII_cam
 turn your camera stream to ASCII image
 
+目前版本：**v1.0.0**
+
 即時把攝影機畫面轉成 ASCII 字元畫，可以在預覽視窗看，也能輸出成**虛擬攝影機**，直接在 Discord、Google Meet、OBS 等視訊軟體裡使用。
 
 ## 原理

@@ -13,8 +13,17 @@ rem ---------- 1. 找 Python ----------
 set "PY="
 where py >nul 2>nul
 if not errorlevel 1 (
-    py -3 -c "import sys" >nul 2>nul
-    if not errorlevel 1 set "PY=py -3"
+    rem 優先找套件支援最完整的版本，不要直接用最新的
+    for %%V in (3.12 3.13 3.11 3.10) do (
+        if not defined PY (
+            py -%%V -c "import sys" >nul 2>nul
+            if not errorlevel 1 set "PY=py -%%V"
+        )
+    )
+    if not defined PY (
+        py -3 -c "import sys" >nul 2>nul
+        if not errorlevel 1 set "PY=py -3"
+    )
 )
 if not defined PY (
     where python >nul 2>nul
@@ -72,7 +81,8 @@ echo 正在安裝套件，第一次會花一點時間 ...
 if errorlevel 1 (
     echo.
     echo [X] 套件安裝失敗，請檢查網路後重試。
-    echo     如果訊息提到找不到符合的版本，可能是 Python 版本太新，建議改裝 Python 3.12。
+    echo     如果訊息提到找不到符合的版本，可能是 Python 版本太新：
+    echo     請先安裝 Python 3.12，刪除資料夾裡的 .venv，再重新執行本檔案。
     pause
     exit /b 1
 )
